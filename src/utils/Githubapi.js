@@ -30,8 +30,6 @@ const fetchUserRepos = async (username) => {
     }
 }
 
-console.log("TOKEN VALUE:", import.meta.env.VITE_GITHUB_TOKEN);
-
 export {
     fetchUserName,
     fetchUserRepos
