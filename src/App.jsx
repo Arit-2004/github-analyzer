@@ -1,38 +1,31 @@
-import { useState } from "react";
+import { use, useState } from "react";
 import { fetchUserName, fetchUserRepos } from "./utils/Githubapi.js";
+import Searchuser from "./components/Searchuser.jsx";
+import ProfileCard from "./components/ProfileCard.jsx";
+import RepoStats from "./components/RepoStats.jsx";
 
 function App() {
-  const [username, setUsername] = useState("");
+  
+  const [user , setUser] = useState(null);
+  const [repos , setRepos] = useState([]);
 
-  const handleSearch = async () => {
-    if (!username) {
-      alert("Please enter a GitHub username");
-      return;
-    }
-
+  const handleSearch = async (username) => {
     try {
       const userData = await fetchUserName(username);
-      console.log("User Data:", userData);
-
-      const userRepos = await fetchUserRepos(username);
-      console.log("User Repos:", userRepos);
+      const userFetchdRepos = await fetchUserRepos(username);
+      setUser(userData);
+      setRepos(userFetchdRepos)
     } catch (error) {
-      console.log("Error while fetching data", error);
+      console.log("Error in Fetching Data in handleSearch" , error)
     }
-  };
-
+  }
   return (
     <>
-      <h2>Check console for data</h2>
 
-      <input
-        type="text"
-        placeholder="Enter a GitHub username"
-        value={username}
-        onChange={(e) => setUsername(e.target.value)}
-      />
-
-      <button onClick={handleSearch}>Search</button>
+    <h2>Github Analyzer</h2>
+    <Searchuser onSearch={handleSearch}/>
+    <ProfileCard user={user}/>
+     <RepoStats repos={repos}/> 
     </>
   );
 }
