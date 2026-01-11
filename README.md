@@ -1,16 +1,39 @@
-# React + Vite
+GitHub Profile Analyzer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, interactive web app to analyze GitHub profiles. Get insights about repositories, stars, forks, languages used, active repositories, and an overall developer score. Built with React, Tailwind CSS, and GitHub API.
 
-Currently, two official plugins are available:
+🚀 Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Search any GitHub username to fetch:
 
-## React Compiler
+Profile details (name, avatar, bio, location, followers)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Repository stats (stars, forks, languages)
 
-## Expanding the ESLint configuration
+Analyze repositories for:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Total stars and forks
+
+Number of active repositories (updated in the last 6 months)
+
+Languages used
+
+Developer score and level (Beginner → Master)
+
+Download a PDF report of the profile and analysis
+
+Fully responsive dark-themed UI with animated backgrounds
+
+Easy navigation using React Router
+
+🎨 Tech Stack
+
+Frontend: React.js, Tailwind CSS
+
+Routing: react-router-dom
+
+Data Fetching: Axios, GitHub REST API
+
+PDF Generation: jsPDF
+
+Animations: Tailwind CSS utilities (pulse, blur, gradients)
